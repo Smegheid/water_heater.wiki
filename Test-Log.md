@@ -95,6 +95,49 @@ again today looks possible before we run out of daylight.
 
 4:15pm: tank now at 55.3C. Still heating, rate gradually falling though, with the delta down to a little over 1C.
 
+4:30pm: at limit again (note: 55.7C is _not_ 135F). Pump is now bouncing on and off every 2 minutes. Not sure if that's desirable or not. I'll let it slide for now, but this reinforces the need for some sort of hysteresis at the hot end.
+
+There also appears to be a problem with passing through the initial tank wait to turning the pump off again where the wait period is being reset. The trace looks like:
+    TEST: ----- Runing state machine @ 1654051363
+    TEST: tank/return/delta temps: 55.7 / 59.1 / 3.4 C.
+    + '[' 1 = 1 ']'
+    + state_new=heating
+    + echo 'logonly: Processing state '\''heating'\'''
+    logonly: Processing state 'heating'
+    + case "$state" in
+    + state_handler_tank_heating
+    + tank_hot
+    ++ calc '55.7 >= 55.7'
+    ++ local digits=
+    ++ '[' '' ']'
+    ++ digits=0
+    ++ awk 'BEGIN { printf( "%.0f", 55.7 >= 55.7 ) }'
+    + '[' 1 = 1 ']'
+    + echo 'TEST: Tank hot! (55.7 >= 55.7'
+    TEST: Tank hot! (55.7 >= 55.7
+    + return 0
+    + echo 'logonly: Tank is at target temperature. Stopping pump.'
+    logonly: Tank is at target temperature. Stopping pump.
+    + state_new=pumpstop
+    + panel_cool_reps=0
+    + pump_off_wait_adjust reset
+    + local INC_MULT=2
+    + local DEC_STEP=120
+    ++ date +%s
+    + local now=1654051363
+    + local time_since_last_adj=10
+    + case "$1" in
+    + pump_off_wait=120
+    + pump_off_adj_time=1654051363
+    + echo ': pump off wait reset to 120 sec @ 1654051363.'
+    : pump off wait reset to 120 sec @ 1654051363.
+    + return
+    + '[' pumpstop '!=' heating ']'
+    + echo 'logonly:    State transition '\''heating'\'' -> '\''pumpstop'\'''
+    logonly:    State transition 'heating' -> 'pumpstop'
+
+
+
 ## 30-May-2022
 
 Sunny day today, but not happy about this morning's startup. Delta temp was 6C at 8:30, but
