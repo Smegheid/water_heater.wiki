@@ -93,6 +93,7 @@ that and the panel is still producing a 2C delta above the tank.
 so the theory of the panel shading itself yesterday is definitely false. Hitting the temperature limit
 again today looks possible before we run out of daylight.
 
+4:15pm: tank now at 55.3C. Still heating, rate gradually falling though, with the delta down to a little over 1C.
 
 ## 30-May-2022
 
