@@ -2,6 +2,26 @@
 
 Notes amassed from various testing. Maintained in reverse chronological order, with entries for separate dates. If things get out of hand, I'll consider pushing things into separate monthly pages.
 
+## 01-Jun-2022
+
+Fiddled with the timing for the backoff and recovery delay that was added yesterday. Made sure that
+the period between delay reductions is longer than the minimum time it takes to let the output from 
+the panel settle and the number of consecutive low temp samples needed to decide that the pump should
+be turned off.
+
+Added graphs for raspberry pi CPU temperature and available memory so that stuff's not going unnoticed.
+
+Sun was direct and strong today. Hit the tank limit a little before 1:30pm. Oh, and speaking of which,
+there's an oops in the current threshold. The comment on the threshold indicates 135F, but that doesn't
+correspond to 55.7C. I know I was thinking of lowering it a bit anyway, but I don't remember why I chose
+that as a tank temperature. Might have corresponded to something I was seeing at the kitchen tap, which
+is the hottest tap in the house.
+
+DLI relay arrived this morning. Looks like a solid piece of kit, which isn't too surprising. Working
+on GPIO control for the pump, but hit a weirdness for GPIO initialisation where exporting a GPIO in
+sysfs initially shows `root` group permissions on the various controls. This takes less than a tenth of
+a second to settle by and large, but that's forever even in script land. Needs a delay function.
+
 ## 31-May-2022
 
 Today looks like there will be decent periods of direct sun. As an experiment, I've brought the
