@@ -2,6 +2,17 @@
 
 Notes amassed from various testing. Maintained in reverse chronological order, with entries for separate dates. If things get out of hand, I'll consider pushing things into separate monthly pages.
 
+## 02-Jun-2022
+
+Pump was started as expected first thing in the morning, so the GPIO control is looking good. Very glad
+we now have that instead of the wifi plug.
+
+Discovered yesterday that the reason the "pump" temperature didn't track the water out of the tank being pumped to the panel is because it was on the wrong channel. I thought at first the tape had come off and the thermistor was flapping in the breeze, but it's because this was reading the wrong channel, which was the spare thermistor (white wire) that at the time was flapping in the breeze. Sorted that out late yesterday, left overnight for testing. 
+
+Also going to tape the spare sensor to the fitting for hot water out of the tank to the house (call it "supply" or something?). Dunno if this will be useful for control purposes as it probably takes too long to settle once the water is turned off, but it might be handy just to graph and have the info on hand to correlate against the behaviour of the control side? Having more data is rarely bad. It might also give us a guess at what the tank's electrical heater does when it's on; if it's a storage heater, then the fitting will presumably be warmish.
+
+Today is cloudier than yesterday, so the system might struggle to heat in comparison.
+
 ## 01-Jun-2022
 
 Fiddled with the timing for the backoff and recovery delay that was added yesterday. Made sure that
