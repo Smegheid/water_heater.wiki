@@ -22,6 +22,38 @@ on GPIO control for the pump, but hit a weirdness for GPIO initialisation where 
 sysfs initially shows `root` group permissions on the various controls. This takes less than a tenth of
 a second to settle by and large, but that's forever even in script land. Needs a delay function.
 
+Another argument for adding hysteresis at the hot end: after shutting down for max temp at around 1:30pm,
+the tank finally dropped below the threshold about an hour later. The pump turned on at about 2:30pm,
+and that lasted for about the shortest time possible - a big spike of over 90C on the panel was seen, and
+the slug of extra hot water ramped the tank up to 56.1C almost immediately. There were several updates
+where the temperature climbed a tenth of a degree each time, and the whole thing blasted right past the
+maximum threshold by several tenths.
+
+3:12pm: The system struggles with a shower at this time of the day at max temp. The sun is still out, but
+with cold water being supplied to the tank, the system has trouble keeping up with the pump on. There is 
+probably hot water being supplied from the panel, but the return fitting temperature oscillates across the
+tank temperature and does so slowly enough that it eventually spends too long with the return below the 
+tank temperature. There probably isn't much I can do about that without a working panel sensor.
+
+The exponential backoff appears to work with the increase in the period between reductions. With the 
+shower on, there were three periods where the pump was turned off, first of 120 sec, then 240 then 480
+seconds. At the end of the last pump off delay, this was doubled again to 960 sec.
+
+http://192.168.0.236/cgi-bin/graphss.cgi?start=Wed+Jun+1+14%3A55%3A34+HST+2022&end=Wed+Jun+1+15%3A55%3A34+HST+2022&graph1=water_heater_temps&graph2=water_heater_temp_delta
+
+The shower was turned off part of the way through the last of these, and the system has settled again and
+is heating consistently. The heating state seems to be successfully ticking over every 180 sec and subtracting 
+120 from the next delay time; it's been observed to drop through 840, 720, 600, 480 and 360 sec so far, each 
+time waiting at least 3 minutes between steps.
+
+Walked away for a bit, and it's back at 120 sec.
+
+4:45pm: still trying, but at this time of day there isn't a whole lot left. Managing to slowly make another tenth or
+two in the tank, but that's about it. Going to shut the pi down in a sec so I can get set up to test the GPIO
+relay controls.
+
+5pm: done for the day at 55.2C.
+
 ## 31-May-2022
 
 Today looks like there will be decent periods of direct sun. As an experiment, I've brought the
@@ -42,7 +74,7 @@ managed yesterday. It might start to drop off a bit as there have been a few sho
 partial cloud, but still hoping to test what happens when we hit the temperature limit. Still
 concerned about the lack of hysteresis at the limit.
 
-12:25pm: ran the shower for a short time coinciding with a brief period of cloud. Tthis caused the
+12:25pm: ran the shower for a short time coinciding with a brief period of cloud. This caused the
 system to shut down as the delta plummeted. The interesting part is that even though the sun is
 out, as of 40 minutes later the return temperature has only just started to climb past the tank's
 temp again. May have been exacerbated by use of kitchen tap about 10 minutes ago.
