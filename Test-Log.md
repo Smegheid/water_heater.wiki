@@ -54,6 +54,16 @@ relay controls.
 
 5pm: done for the day at 55.2C.
 
+5:50pm: pi is now wired up to the relay. I changed my mind on the GPIO pin to use for control, 
+settling on GPIO26 instead. Looking at the [pinout](https://learn.sparkfun.com/tutorials/raspberry-gpio/gpio-pinout),
+pin 26 is at the far end of the GPIO header along with a ground, and connecting leads to it looks
+like a complete no-brainer compared with having to count a bunch of pins to find GPIO4.
+
+Initially I had a bit of a moment when everything was plugged in and the relay didn't switch on command.
+I figured it out after checking the output with a multimeter - because the input is optoisolated, polarity
+matters for a DC control signal. I swapped the leads around, and it works perfectly. Honestly, this thing
+looks like it'll be a godsend, especially at its price.
+
 ## 31-May-2022
 
 Today looks like there will be decent periods of direct sun. As an experiment, I've brought the
