@@ -13,6 +13,16 @@ Also going to tape the spare sensor to the fitting for hot water out of the tank
 
 Today is cloudier than yesterday, so the system might struggle to heat in comparison.
 
+Never mind, it did manage to get to the temperature limit after all. It's actually somewhat impressive -
+there's been a thin layer of cloud pretty much all day, with periods of thicker clouds. It started bouncing
+off the limit a bit after 2pm.
+
+Relay control looks good. It's been turning off as we hit the limit, with short periods of being on again as the tank 
+cools. It looks right; there's a spike of hot water down the return when the system turns on, and the tank temperature
+comes up again. Happy enough with the GPIO control.
+
+Checkins coming for the changes to add the hot water supply to the house to the graphs.
+
 ## 01-Jun-2022
 
 Fiddled with the timing for the backoff and recovery delay that was added yesterday. Made sure that
