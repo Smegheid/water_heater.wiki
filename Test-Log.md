@@ -2,6 +2,18 @@
 
 Notes amassed from various testing. Maintained in reverse chronological order, with entries for separate dates. If things get out of hand, I'll consider pushing things into separate monthly pages.
 
+## 03-Jun-2022
+
+Not much to say for today. Added a script to do status updates via inotify rather than polling (#3), seems to be going ok. Otherwise, haven't had a huge amount of time to look at this.
+
+Shower at 1:35pm did cause the delta to plummet, resulting in the pump tripping off for a bit. Usual thin where the delta gets very sensitive to water use when the tank's hot. Started back up again a couple of minutes after the shower stopped.
+
+Supply sensor shows a decent jump when water is used so long as things have been quiet for a while. Not sure how to roll that in to a guess that the system should keep pumping even if the delta drops, not how to detect multiple usage on/off events in a short period. Decay time on the fitting is quite long.
+
+When settled, supply temperature shoots up by several degrees in the space of a single update on first use. In this case, it went from around 45C to 53C in one update. The kitchen tap was used about 15 minutes later, by which time the temperature had settled to about 50C. That caused a 2C jump in one update.
+
+Also considering whether we can do something with a rate calculation. However, as things warm up the rates get to the point where it takes a few minutes to tick up by  a tenth of a degree, and since that's the resolution of the temperatures at the moment, the timing of that one tick messes with rate calculations rather badly.
+
 ## 02-Jun-2022
 
 Pump was started as expected first thing in the morning, so the GPIO control is looking good. Very glad
