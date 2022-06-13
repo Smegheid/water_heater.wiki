@@ -2,6 +2,18 @@
 
 Notes amassed from various testing. Maintained in reverse chronological order, with entries for separate dates. If things get out of hand, I'll consider pushing things into separate monthly pages.
 
+## 14-Jun-2022
+
+Log entries are definitely slowing down now that the system is fairly stable and producing hot water on a daily basis.
+
+Did a [test on the 10th ](http://192.168.0.236/cgi-bin/graphss.cgi?start=Fri+Jun+10+05%3A01%3A41+HST+2022&end=Fri+Jun+10+11%3A01%3A41+HST+2022&graph1=water_heater_temps&zoomin=+Zoom+In+%28%2B%29+&graph2=water_heater_temp_delta) where the pump was turned on manually at about 7:40am, just to see what would happen. This was on a clear day without any of the light overcase we get some days (like today). 
+
+The test showed this is too early a start time, as proved by the fact that the tank lost around 1.5C until it started to rebound around 7:45am. However, having a record of an actual test was useful.
+
+Knocked 20 minutes off the start time for now to turn on the pump at 8am. This could be shaved a little closer, but I don't see the need to squeeze every last drop out of the heater.
+
+Not sure what to do throughout the year, or if it's even important to vary the start and end times over the course of a year. While we don't have much in the way of seasons, there is some variation through the year, with a little over 13 hours of daylight at the end of June to a little under 11 at the end of december. Since this is predictable, the system might want to adjust the thresholds each day based on sunrise and sunset, rather than just turning the pump on a bunch of times first thing in the morning in winter just to discover that it is indeed still not light enough to heat water.
+
 ## 03-Jun-2022
 
 Not much to say for today. Added a script to do status updates via inotify rather than polling (#3), seems to be going ok. Otherwise, haven't had a huge amount of time to look at this.
