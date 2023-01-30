@@ -8,6 +8,8 @@ The system has run for months without intervention. However, this morning things
 
 I'll look at switching the voltage divider from the onboard 5V supply to the 2.5V available on the RPi header, but for now, I'm going to just patch things so that if the ADC can't come up with a valid conversion, the system will fall back on some fixed low temperature value (maybe 24C or so) for those channels.
 
+[https://github.com/Smegheid/water_heater/commit/9c2f73ffb096c188fc7539b319cd059b02ff26c8](9c2f73f) is the workaround for this. It's technically at the wrong level (in the thermistor value conversion rather than the result of the ADC conversion) but it was the easiest place to put it for now.
+
 ## 14-Jun-2022
 
 Log entries are definitely slowing down now that the system is fairly stable and producing hot water on a daily basis.
