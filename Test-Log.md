@@ -2,6 +2,12 @@
 
 Notes amassed from various testing. Maintained in reverse chronological order, with entries for separate dates. If things get out of hand, I'll consider pushing things into separate monthly pages.
 
+## 30-Jan-2023
+
+The system has run for months without intervention. However, this morning things fell over; as expected, the ADC's 2.5V range finally bit me in the backside. This morning was the "coldest" in terms of a fairly cool morning (mid-60's F) combined with really rainy weather yesterday, so the tank didn't build much temperature at all yesterday. As a result, everything was quite cold and the tank and return temps dropped below 25C last night, resulting in the divider going out of range for the ADC.
+
+I'll look at switching the voltage divider from the onboard 5V supply to the 2.5V available on the RPi header, but for now, I'm going to just patch things so that if the ADC can't come up with a valid conversion, the system will fall back on some fixed low temperature value (maybe 24C or so) for those channels.
+
 ## 14-Jun-2022
 
 Log entries are definitely slowing down now that the system is fairly stable and producing hot water on a daily basis.
